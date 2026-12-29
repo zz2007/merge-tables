@@ -6,6 +6,8 @@ library(readxl)
 library(shinyFiles)
 # library(reactable)
 
+# 提高上传文件大小上限（默认 5MB）
+options(shiny.maxRequestSize = 100 * 1024^2)
 
 ui <- dashboardPage(
   dashboardHeader(disable = TRUE),
