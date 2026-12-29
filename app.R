@@ -165,7 +165,8 @@ server <- function(input, output, session) {
         
       }
       print(dim(df1))
-      write.csv(df1, path, row.names = FALSE)
+      # 写带 UTF-8 BOM 的 CSV，避免 Excel 打开中文乱码
+      readr::write_excel_csv(df1, path)
     }
   )
   
